@@ -10,7 +10,7 @@ Generate a feature spec for a planned roadmap item. This is a thinking doc writt
 - You are about to begin implementation of a new feature
 - A feature needs to be re-specced due to significant scope change
 
-Do not use this skill for bug fixes. Use the `fix` skill instead.
+Do not use this skill for bug fixes. Use the `ss-fix` skill instead.
 
 ---
 
@@ -89,6 +89,8 @@ Render the template (below) using the dialogue's outputs. Every required section
 ### 4. Hand off for review
 
 Present the drafted spec for the human to set status `draft` → `approved`. If they redirect substantially after seeing the draft, return to step 2 — do not patch the spec in place from a different mental model than the dialogue produced.
+
+State explicitly that the next step is the `ss-plan` skill, not implementation. Do not begin writing code off the back of an approved spec — the spec is the contract, the plan is how it gets built, and the human approves the plan before any file is touched.
 
 ### Opt-out: quick mode
 
@@ -195,11 +197,13 @@ acceptance criteria.}
 - [ ] Open questions are resolved or explicitly deferred
 - [ ] Status set to `draft`
 - [ ] `ROADMAP.md` updated to `in-progress`
+- [ ] Human was told the next step is `ss-plan`, not implementation
 
 ---
 
 ## Next Steps
 
 1. Human reviews spec and sets status to `approved`
-2. Implement the feature against the spec
-3. After implementation, use the `decision` skill to produce the decision record
+2. Invoke the `ss-plan` skill to produce an implementation plan against the approved spec — this step is not optional and is not the same as implementing. Do not start editing code directly from the spec.
+3. Implement the feature against the plan the human approved
+4. After implementation, use the `ss-decision` skill to produce the decision record
